@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase 03 — JVM degrau 2 — OvsbOS-Jey Wiki</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">OvsbOS-Jey</a><span>wiki do projeto</span></header>
+<div class="wrap"><nav><h2>Conteúdo</h2><ul><li><a href="index.html">Página principal</a></li><li><a href="fase-01.html">Fase 01 — Batara OS (origem)</a></li><li><a href="fase-02.html">Fase 02 — Desktop Looking Glass</a></li><li class="atual"><a href="fase-03.html">Fase 03 — JVM degrau 2</a></li><li><a href="fase-04.html">Fase 04 — Threads Java</a></li><li><a href="fase-05.html">Fase 05 — OpenGL software</a></li><li><a href="fase-06.html">Fase 06 — Ring 3 i386</a></li><li><a href="fase-07.html">Fase 07 — Dia a dia Java</a></li><li><a href="fase-08.html">Fase 08 — Thinlet e AWT mínimo</a></li><li><a href="fase-09.html">Fase 09 — Apps Java prontos: JTidy e Lobo</a></li><li><a href="fase-10.html">Fase 10 — Swing mínimo</a></li><li><a href="fase-11.html">Fase 11 — Pesquisa e veredito HotSpot</a></li><li><a href="fase-12.html">Fase 12 — Substrato x86_64 degraus 1–6</a></li><li><a href="fase-13.html">Fase 13 — Degrau 7: substrato para os::</a></li><li><a href="fase-14.html">Fase 14 — Degrau 8: HotSpot 21 compilado</a></li><li><a href="fase-15.html">Fase 15 — OpenJDK 27, link fechado e Hello ring 3</a></li><li><a href="fase-16.html">Fase 16 — Otimização só-Java</a></li><li><a href="fase-17.html">Fase 17 — JIT C1/C2 e G1</a></li></ul></nav><main><h1>Fase 03 — JVM degrau 2</h1>
+<table><tr><th>Campo</th><th>Valor</th></tr><tr><td>Projeto</td><td>OvsbOS-Jey</td></tr><tr><td>Status</td><td>concluída</td></tr><tr><td>Data</td><td>2026-12-14</td></tr></table>
+<h2>O que é</h2>
+<p>.jar multi-classe, objetos, herança, interface, static/clinit, dispatch virtual, exceções, GC mark-sweep, arrays, switch e tipos numéricos.</p>
+<h2>Prova</h2>
+<p>Estresse de GC com 120.000 objetos no host e app.jar embutido rodando no QEMU.</p>
+<h2>Limites</h2>
+<p>Sem reflection, java.io completo, lambdas ou JIT nesta etapa.</p>
+<h2>Próximos passos</h2>
+<p>Threads Java.</p>
+<h2>Ver também</h2>
+<ul><li><a href="index.html">Índice das fases</a></li><li><a href="index.html#proximos">Roadmap</a></li></ul>
+<footer><p>OvsbOS-Jey — sistema Java próprio, GPLv3. HotSpot/OpenJDK é GPLv2 com exceção de classpath, programa separado em ring 3. Atualizado em 2026-12-14.</p></footer>
+</main></div></body></html>
