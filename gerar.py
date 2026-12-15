@@ -91,7 +91,7 @@ lista = "".join(
 corpo = f"""<h1>OvsbOS-Jey</h1>
 <p>Sistema operacional Java próprio: kernel mínimo, JVM própria na trilha i386 e
 <strong>HotSpot 27 de verdade em ring 3</strong> na trilha x86_64, com JIT C1/C2, G1, Swing de verdade
-e JDistro original com tela, mouse e teclado provados no QEMU. O LWJGL 3.3.2 já roda no guest: smoke com Mesa virgl e GL 4.0 core provado no QEMU (Fase 21); menu Minecraft ainda pendente.
+e JDistro original com tela, mouse e teclado provados no QEMU. O LWJGL 3.3.2 já roda no guest: smoke com Mesa virgl e GL 4.0 core provado no QEMU (Fase 21), memória de 2 GB, dados, som AC97 e USB HID provados no QEMU (Fase 22); menu Minecraft ainda pendente.
 Meta final declarada: ver o Minecraft abrindo, só cópia legítima, sem data prometida.</p>
 <img class="hero" src="assets/print-jdistro.png" alt="JDistro sobre Swing no OvsbOS-Jey pelo QEMU">
 <table><tr><th>Campo</th><th>Valor</th></tr>
@@ -108,13 +108,11 @@ Meta final declarada: ver o Minecraft abrindo, só cópia legítima, sem data pr
 <h2 id="proximos">Próximos passos</h2><ul>
 <li>Classlib completa além de java.base e processos isolados ao mesmo tempo</li>
 <li>Dirty-rect, resize/foco e BuExplorer listando no guest</li>
-<li>Disco, rede, som, GL de verdade e hardware real fora do QEMU</li>
-<li>Arena maior + heap Java de 1,5–2 GB e regressão completa no mesmo boot</li>
-<li>Teto de recursos virgl maior + present por flip; /dados na JVM + JeyFS v2</li>
-<li>Som real, USB HID e Mesa crocus no metal (Intel HD 2500)</li>
+<li>Triângulo crocus na Intel HD 2500 real; HDA, disco USB/AHCI e HID no PC real</li>
+<li>Heap com 1,5–2 GiB de objetos vivos e boot Mesa GL completo no timeout</li>
 <li>Menu do Minecraft 1.20.4 com cópia legítima; só depois singleplayer jogável</li></ul>
 <h2>O que ainda não existe</h2><ul>
-<li>Minecraft, app Java qualquer, som real e GPU de verdade no metal; LWJGL no guest já roda no QEMU</li>
+<li>Minecraft, app Java qualquer, som HDA e GPU de verdade no metal; LWJGL, som AC97 e USB HID já rodam no QEMU</li>
 <li>Desktop pronto para uso diário: startup guest ainda leva 42–50 s no TCG</li>
 <li>Variante enxuta do HotSpot (só C1+C2, Serial+G1, CDS) na próxima build limpa</li></ul>"""
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(pagina("Página principal", corpo))
