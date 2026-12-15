@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase 19 — JDistro sobre Swing, tela, mouse e teclado — OvsbOS-Jey Wiki</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">OvsbOS-Jey</a><span>wiki do projeto</span></header>
+<div class="wrap"><nav><h2>Conteúdo</h2><ul><li><a href="index.html">Página principal</a></li><li><a href="fase-01.html">Fase 01 — Batara OS (origem)</a></li><li><a href="fase-02.html">Fase 02 — Desktop Looking Glass</a></li><li><a href="fase-03.html">Fase 03 — JVM degrau 2</a></li><li><a href="fase-04.html">Fase 04 — Threads Java</a></li><li><a href="fase-05.html">Fase 05 — OpenGL software</a></li><li><a href="fase-06.html">Fase 06 — Ring 3 i386</a></li><li><a href="fase-07.html">Fase 07 — Dia a dia Java</a></li><li><a href="fase-08.html">Fase 08 — Thinlet e AWT mínimo</a></li><li><a href="fase-09.html">Fase 09 — Apps Java prontos: JTidy e Lobo</a></li><li><a href="fase-10.html">Fase 10 — Swing mínimo</a></li><li><a href="fase-11.html">Fase 11 — Pesquisa e veredito HotSpot</a></li><li><a href="fase-12.html">Fase 12 — Substrato x86_64 degraus 1–6</a></li><li><a href="fase-13.html">Fase 13 — Degrau 7: substrato para os::</a></li><li><a href="fase-14.html">Fase 14 — Degrau 8: HotSpot 21 compilado</a></li><li><a href="fase-15.html">Fase 15 — OpenJDK 27, link fechado e Hello ring 3</a></li><li><a href="fase-16.html">Fase 16 — Otimização só-Java</a></li><li><a href="fase-17.html">Fase 17 — JIT C1/C2 e G1</a></li><li><a href="fase-18.html">Fase 18 — App Java de verdade e Thinlet no HotSpot</a></li><li class="atual"><a href="fase-19.html">Fase 19 — JDistro sobre Swing, tela, mouse e teclado</a></li></ul></nav><main><h1>Fase 19 — JDistro sobre Swing, tela, mouse e teclado</h1>
+<table><tr><th>Campo</th><th>Valor</th></tr><tr><td>Projeto</td><td>OvsbOS-Jey</td></tr><tr><td>Status</td><td>concluída</td></tr><tr><td>Data</td><td>2026-12-14</td></tr></table>
+<h2>O que é</h2>
+<p>JDistro 0.38 original (Korte, GPL-2.0 only, jar separado) sobre Swing de verdade headless no HotSpot ring 3. Kernel x64 com display Bochs VBE 1024×768 e entrada PS/2 traduzida para eventos AWT/Swing. Nada de UI inspirada.</p>
+<h2>Prova</h2>
+<p>QEMU ring 3, <code>TESTE JDISTRO GUEST PASSOU</code>; janela arrastada pelo título, texto digitado via PS/2, Esc sai, regressão Swing/app intacta e blob de 88.543.264 B com 0 símbolos indefinidos. Print <code>jdistro-jey-qemu.png</code> na galeria da página principal. Startup guest de 42–50 s no TCG, paint de aproximadamente 1,0–2,3 s e present de aproximadamente 31–33 ms.</p>
+<p>AoTOC/Leyden: AOTCache no host reduziu o startup de 3,87 s para 3,09 s, cerca de 20%, com cache de 27,6 MiB. No guest ainda não cabe: a identidade do HotSpot difere, falta fork/exec no substrato e mais 28 MiB estouram arena/G1 atuais.</p>
+<h2>Limites</h2>
+<p>Sem peer de janela completo, foco manual, resize pela borda não feito, present de frame inteiro, BuExplorer em &quot;Reading...&quot; no guest, apps via KFrame/LAoS/applet não exercitados, resolução fixa 1024×768, PS/2 layout US e hardware real não provado.</p>
+<h2>Próximos passos</h2>
+<p>Dirty-rect no present, BuExplorer listando no guest, resize/foco, rede, som, GL de verdade e, bem depois, Minecraft.</p>
+<h2>Ver também</h2>
+<ul><li><a href="index.html">Índice das fases</a></li><li><a href="index.html#proximos">Roadmap</a></li></ul>
+<footer><p>OvsbOS-Jey — sistema Java próprio, GPLv3. HotSpot/OpenJDK é GPLv2 com exceção de classpath, programa separado em ring 3. Atualizado em 2026-12-14.</p></footer>
+</main></div></body></html>

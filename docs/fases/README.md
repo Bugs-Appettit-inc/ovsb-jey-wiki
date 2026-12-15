@@ -21,10 +21,11 @@ Wiki do relatório do Jey, no estilo Arch: uma página por fase, com prova, limi
 - [Fase 15 — OpenJDK 27, link fechado e Hello ring 3](fase-15.md) — concluída
 - [Fase 16 — Otimização só-Java](fase-16.md) — concluída
 - [Fase 17 — JIT C1/C2 e G1](fase-17.md) — concluída
+- [Fase 18 — App Java de verdade e Thinlet no HotSpot](fase-18.md) — concluída
+- [Fase 19 — JDistro sobre Swing, tela, mouse e teclado](fase-19.md) — concluída
 
 ## Próximas fases
 
-- App Java de verdade no HotSpot
 - Ambiente Java completo além de java.base
 - Disco, rede e hardware real
 - LWJGL, Minecraft no menu e singleplayer jogável, só cópia legítima e sem data prometida
