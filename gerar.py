@@ -77,7 +77,7 @@ for f in FASES:
     open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(pagina(titulo(md), md2html(md), slug))
 
 # índice
-prints = [("print-jdistro.png","JDistro sobre Swing no QEMU"),("print-lwjgl-shim.png","Shim GLFW do LWJGL no host, framebuffer software (não é OpenGL, Mesa nem guest)"),("print-lg-frente.png","Desktop Looking Glass"),("print-gl.png","OpenGL software"),
+prints = [("print-lwjgl-gl-guest.png","LWJGL + Mesa virgl no guest QEMU: triângulo GLSL 330, GL 4.0 core (virgl, não é metal)"),("print-mesa-virgl.png","Mesa virgl executando no guest"),("print-virgl-syscall.png","Syscalls virgl do kernel, clear com readback"),("print-jdistro.png","JDistro sobre Swing no QEMU"),("print-lwjgl-shim.png","Shim GLFW do LWJGL no host, framebuffer software (não é OpenGL, Mesa nem guest)"),("print-lg-frente.png","Desktop Looking Glass"),("print-gl.png","OpenGL software"),
 ("print-arquivos.png","Arquivos"),("print-editor.png","Editor"),("print-navegador.png","Navegador JTidy"),
 ("print-thinlet.png","Thinlet original"),("print-swing.png","Swing"),("print-lobo.png","Lobo/Cobra"),
 ("print-jogo.png","Jogo"),("print-splash.png","Splash"),("print-lg-verso.png","Verso da janela")]
@@ -91,7 +91,7 @@ lista = "".join(
 corpo = f"""<h1>OvsbOS-Jey</h1>
 <p>Sistema operacional Java próprio: kernel mínimo, JVM própria na trilha i386 e
 <strong>HotSpot 27 de verdade em ring 3</strong> na trilha x86_64, com JIT C1/C2, G1, Swing de verdade
-e JDistro original com tela, mouse e teclado provados no QEMU. O degrau LWJGL 3.3.2 fechou no host (core, shim GLFW/OpenAL nulo e Mesa softpipe); no guest ainda é pendente.
+e JDistro original com tela, mouse e teclado provados no QEMU. O LWJGL 3.3.2 já roda no guest: smoke com Mesa virgl e GL 4.0 core provado no QEMU (Fase 21); menu Minecraft ainda pendente.
 Meta final declarada: ver o Minecraft abrindo, só cópia legítima, sem data prometida.</p>
 <img class="hero" src="assets/print-jdistro.png" alt="JDistro sobre Swing no OvsbOS-Jey pelo QEMU">
 <table><tr><th>Campo</th><th>Valor</th></tr>
@@ -100,7 +100,7 @@ Meta final declarada: ver o Minecraft abrindo, só cópia legítima, sem data pr
 <tr><td>Hello</td><td>Java em ring 3 no QEMU, HELLO OK na serial</td></tr>
 <tr><td>JIT/GC</td><td>C1→C2 (tier 2→4) e G1 coletando, soma igual à do host</td></tr>
 <tr><td>Desktop</td><td>JDistro 0.38 original sobre Swing, 1024×768, mouse e teclado PS/2 no QEMU</td></tr>
-<tr><td>LWJGL</td><td>3.3.2: core, shim GLFW/OpenAL nulo e Mesa 25.2.8 (softpipe) provados no host; guest pendente</td></tr>
+<tr><td>LWJGL</td><td>3.3.2 no guest: HotSpot + Mesa virgl, GL 4.0 core no QEMU; não é metal, menu Minecraft pendente</td></tr>
 <tr><td>Licença</td><td>GPLv3; HotSpot GPLv2+CE como programa separado</td></tr></table>
 <p><strong>Correção:</strong> JDK 27 não é LTS (suporte até março/2027); LTS atual é o 25, próximo é o 29.</p>
 <h2>Documentos por fase</h2><ul>{lista}</ul>
@@ -109,9 +109,12 @@ Meta final declarada: ver o Minecraft abrindo, só cópia legítima, sem data pr
 <li>Classlib completa além de java.base e processos isolados ao mesmo tempo</li>
 <li>Dirty-rect, resize/foco e BuExplorer listando no guest</li>
 <li>Disco, rede, som, GL de verdade e hardware real fora do QEMU</li>
-<li>LWJGL no guest: syscalls virgl no kernel, winsys Mesa ring 3, JNI core, present/input; só então Minecraft no menu e singleplayer jogável</li></ul>
+<li>Arena maior + heap Java de 1,5–2 GB e regressão completa no mesmo boot</li>
+<li>Teto de recursos virgl maior + present por flip; /dados na JVM + JeyFS v2</li>
+<li>Som real, USB HID e Mesa crocus no metal (Intel HD 2500)</li>
+<li>Menu do Minecraft 1.20.4 com cópia legítima; só depois singleplayer jogável</li></ul>
 <h2>O que ainda não existe</h2><ul>
-<li>LWJGL rodando no guest, Minecraft, app Java qualquer, rede, som e GPU de verdade</li>
+<li>Minecraft, app Java qualquer, som real e GPU de verdade no metal; LWJGL no guest já roda no QEMU</li>
 <li>Desktop pronto para uso diário: startup guest ainda leva 42–50 s no TCG</li>
 <li>Variante enxuta do HotSpot (só C1+C2, Serial+G1, CDS) na próxima build limpa</li></ul>"""
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(pagina("Página principal", corpo))
