@@ -67,7 +67,7 @@ def pagina(title, corpo, atual=""):
 <link rel="stylesheet" href="style.css"></head><body>
 <header><a class="logo" href="index.html">OvsbOS-Jey</a><span>wiki do projeto</span></header>
 <div class="wrap">{sidebar(atual)}<main>{corpo}
-<footer><p>OvsbOS-Jey — sistema Java próprio, GPLv3. HotSpot/OpenJDK é GPLv2 com exceção de classpath, programa separado em ring 3. Atualizado em 2026-12-14.</p></footer>
+<footer><p>OvsbOS-Jey — sistema Java próprio, GPLv3. HotSpot/OpenJDK é GPLv2 com exceção de classpath, programa separado em ring 3. Atualizado em 2026-12-15.</p></footer>
 </main></div></body></html>"""
 
 # páginas por fase
@@ -77,37 +77,41 @@ for f in FASES:
     open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(pagina(titulo(md), md2html(md), slug))
 
 # índice
-prints = [("print-jdistro.png","JDistro sobre Swing no QEMU"),("print-lg-frente.png","Desktop Looking Glass"),("print-gl.png","OpenGL software"),
+prints = [("print-jdistro.png","JDistro sobre Swing no QEMU"),("print-lwjgl-shim.png","Shim GLFW do LWJGL no host, framebuffer software (não é OpenGL, Mesa nem guest)"),("print-lg-frente.png","Desktop Looking Glass"),("print-gl.png","OpenGL software"),
 ("print-arquivos.png","Arquivos"),("print-editor.png","Editor"),("print-navegador.png","Navegador JTidy"),
 ("print-thinlet.png","Thinlet original"),("print-swing.png","Swing"),("print-lobo.png","Lobo/Cobra"),
 ("print-jogo.png","Jogo"),("print-splash.png","Splash"),("print-lg-verso.png","Verso da janela")]
 galeria = "".join(f'<figure><img src="assets/{p}" alt="{c}"><figcaption>{c}</figcaption></figure>' for p, c in prints)
+def status(md):
+    m = re.search(r"^\| Status \| (.+) \|$", md, re.M)
+    return m.group(1) if m else "concluída"
 lista = "".join(
-    f'<li><a href="{os.path.splitext(os.path.basename(f))[0]}.html">{html.escape(titulo(open(f,encoding="utf-8").read()))}</a> — concluída</li>'
+    f'<li><a href="{os.path.splitext(os.path.basename(f))[0]}.html">{html.escape(titulo(open(f,encoding="utf-8").read()))}</a> — {html.escape(status(open(f,encoding="utf-8").read()))}</li>'
     for f in FASES)
 corpo = f"""<h1>OvsbOS-Jey</h1>
 <p>Sistema operacional Java próprio: kernel mínimo, JVM própria na trilha i386 e
 <strong>HotSpot 27 de verdade em ring 3</strong> na trilha x86_64, com JIT C1/C2, G1, Swing de verdade
-e JDistro original com tela, mouse e teclado provados no QEMU.
+e JDistro original com tela, mouse e teclado provados no QEMU. O degrau LWJGL 3.3.2 fechou no host (core, shim GLFW/OpenAL nulo e Mesa softpipe); no guest ainda é pendente.
 Meta final declarada: ver o Minecraft abrindo, só cópia legítima, sem data prometida.</p>
 <img class="hero" src="assets/print-jdistro.png" alt="JDistro sobre Swing no OvsbOS-Jey pelo QEMU">
 <table><tr><th>Campo</th><th>Valor</th></tr>
-<tr><td>Fases concluídas</td><td>{len(FASES)}, cada uma com documento e prova</td></tr>
+<tr><td>Fases documentadas</td><td>{len(FASES)}, cada uma com documento e prova</td></tr>
 <tr><td>HotSpot</td><td>OpenJDK 27, 1121/1121 objetos, link com 0 símbolos indefinidos</td></tr>
 <tr><td>Hello</td><td>Java em ring 3 no QEMU, HELLO OK na serial</td></tr>
 <tr><td>JIT/GC</td><td>C1→C2 (tier 2→4) e G1 coletando, soma igual à do host</td></tr>
 <tr><td>Desktop</td><td>JDistro 0.38 original sobre Swing, 1024×768, mouse e teclado PS/2 no QEMU</td></tr>
+<tr><td>LWJGL</td><td>3.3.2: core, shim GLFW/OpenAL nulo e Mesa 25.2.8 (softpipe) provados no host; guest pendente</td></tr>
 <tr><td>Licença</td><td>GPLv3; HotSpot GPLv2+CE como programa separado</td></tr></table>
 <p><strong>Correção:</strong> JDK 27 não é LTS (suporte até março/2027); LTS atual é o 25, próximo é o 29.</p>
 <h2>Documentos por fase</h2><ul>{lista}</ul>
-<h2>Prints reais do QEMU</h2><div class="galeria">{galeria}</div>
+<h2>Prints reais (QEMU e host — a legenda diz qual)</h2><div class="galeria">{galeria}</div>
 <h2 id="proximos">Próximos passos</h2><ul>
 <li>Classlib completa além de java.base e processos isolados ao mesmo tempo</li>
 <li>Dirty-rect, resize/foco e BuExplorer listando no guest</li>
 <li>Disco, rede, som, GL de verdade e hardware real fora do QEMU</li>
-<li>LWJGL, Minecraft no menu e singleplayer jogável</li></ul>
+<li>LWJGL no guest: syscalls virgl no kernel, winsys Mesa ring 3, JNI core, present/input; só então Minecraft no menu e singleplayer jogável</li></ul>
 <h2>O que ainda não existe</h2><ul>
-<li>App Java qualquer, Minecraft, rede, som e GPU de verdade</li>
+<li>LWJGL rodando no guest, Minecraft, app Java qualquer, rede, som e GPU de verdade</li>
 <li>Desktop pronto para uso diário: startup guest ainda leva 42–50 s no TCG</li>
 <li>Variante enxuta do HotSpot (só C1+C2, Serial+G1, CDS) na próxima build limpa</li></ul>"""
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(pagina("Página principal", corpo))

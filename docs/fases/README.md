@@ -23,9 +23,10 @@ Wiki do relatório do Jey, no estilo Arch: uma página por fase, com prova, limi
 - [Fase 17 — JIT C1/C2 e G1](fase-17.md) — concluída
 - [Fase 18 — App Java de verdade e Thinlet no HotSpot](fase-18.md) — concluída
 - [Fase 19 — JDistro sobre Swing, tela, mouse e teclado](fase-19.md) — concluída
+- [Fase 20 — LWJGL 3.3.2: degrau no host (core, shim GLFW/OpenAL e Mesa)](fase-20.md) — degrau host concluído; guest pendente
 
 ## Próximas fases
 
+- LWJGL no guest (virgl no QEMU, JNI core, present/input), Minecraft no menu e singleplayer jogável, só cópia legítima e sem data prometida
 - Ambiente Java completo além de java.base
 - Disco, rede e hardware real
-- LWJGL, Minecraft no menu e singleplayer jogável, só cópia legítima e sem data prometida
